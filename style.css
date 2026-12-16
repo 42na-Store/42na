@@ -6,9 +6,9 @@
     --bg-card: #141414;
     --text-light: #f5f5f7;
     --text-muted: #86868b;
-    --accent-gradient: linear-gradient(135deg, #ff0000, #000000);
+    --accent-gradient: linear-gradient(135deg, #ff0000, #360404);
     --whatsapp-color: #25D366;
-    --font-display: 'Syne', sans-serif;
+    --font-display: 'Russo One', sans-serif;
     --font-body: 'Urbanist', sans-serif;
     --transition-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
 }
@@ -50,7 +50,7 @@ body {
     font-family: var(--font-display);
     font-size: 1.5rem;
     font-weight: 800;
-    letter-spacing: -1px;
+    letter-spacing: 4px;
 }
 
 .nav-links a {
@@ -63,7 +63,7 @@ body {
 }
 
 .nav-links a:hover {
-    color: #ff0055;
+    color: #ff0000;
 }
 
 .nav-links .btn-nav {
@@ -75,7 +75,7 @@ body {
 }
 
 .nav-links .btn-nav:hover {
-    background: #ff0055;
+    background: #d30d0d;
     color: white;
     transform: translateY(-2px);
 }
@@ -112,18 +112,22 @@ body {
 .hero-content {
     max-width: 800px;
     margin: 0 auto;
-    text-align: center;
+    /* text-align: center;  -> ESTA LÍNEA DEBE ELIMINARSE SI EXISTÍA, O ASEGURARSE DE NO USARSE AQUÍ */
     z-index: 2;
 }
 
-/* Animación Impactante de Entrada de Texto */
+/* Animación Impactante de Entrada de Texto CENTRADO */
 .hero-content h1 {
     font-family: var(--font-display);
-    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-size: clamp(3.5rem, 11vw, 7rem);
     line-height: 0.9;
     font-weight: 800;
     margin-bottom: 20px;
-    letter-spacing: -2px;
+    letter-spacing: 2px;
+    
+    /* === EL CAMBIO CLAVE === */
+    text-align: center; /* ESTA LÍNEA CENTRA EL TEXTO "EL POLO" Y "PERFECTO" */
+    /* ======================= */
 }
 
 .reveal-text {
@@ -135,6 +139,7 @@ body {
 .gradient-text {
     background: var(--accent-gradient);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -207,7 +212,7 @@ body {
     padding: 15px 0;
     transform: rotate(-1deg) scale(1.02);
     margin-bottom: 80px;
-    box-shadow: 0 10px 30px rgba(255, 0, 85, 0.2);
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
 }
 
 .marquee-content {
@@ -232,6 +237,7 @@ body {
     font-size: clamp(2rem, 5vw, 3.5rem);
     line-height: 1.1;
     margin-bottom: 30px;
+    letter-spacing: 2px;
 }
 
 .manifesto-text p {
@@ -257,7 +263,7 @@ body {
 
 .section-title span {
     font-family: var(--font-display);
-    color: #ff0055;
+    color: #ff0000;
     font-weight: 700;
     font-size: 0.9rem;
     letter-spacing: 3px;
@@ -268,12 +274,13 @@ body {
     font-size: clamp(2.5rem, 6vw, 4.5rem);
     font-weight: 800;
     margin-top: 10px;
+    letter-spacing: 4px;
 }
 
 /* Grid asimétrico inteligente */
 .products-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 2fr);
     gap: 40px;
 }
 
@@ -282,13 +289,11 @@ body {
     border-radius: 16px;
     overflow: hidden;
     transition: transform 0.5s var(--transition-smooth), box-shadow 0.5s ease;
-    border: 1px solid rgba(255,255,255,0.02);
+    border: 1px solid rgba(179, 15, 15, 0.02);
 }
 
 /* La primera tarjeta toma dos filas para romper la simetría visual */
-.card-large {
-    grid-row: span 2;
-}
+
 
 .product-img-wrapper {
     position: relative;
@@ -298,9 +303,7 @@ body {
     overflow: hidden;
 }
 
-.card-large .product-img-wrapper {
-    height: 700px;
-}
+
 
 /* Efecto de Zoom y tintado responsivo */
 .product-img {
@@ -349,8 +352,8 @@ body {
 /* Hover de las Tarjetas */
 .product-card:hover {
     transform: translateY(-10px) scale(1.01);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
-    border-color: rgba(255,255,255,0.08);
+    box-shadow: 0 30px 60px rgba(224, 12, 12, 0.308);
+    border-color: rgba(255, 0, 0, 0.507);
 }
 
 .product-card:hover .product-img {
@@ -386,6 +389,7 @@ body {
     font-family: var(--font-display);
     font-size: clamp(2rem, 5vw, 3.5rem);
     margin-bottom: 20px;
+    letter-spacing: 3px;
 }
 
 .cta-container p {
@@ -515,5 +519,104 @@ footer {
     /* Ajuste opcional para que el contenido del Hero no choque con la navbar más alta */
     .hero {
         padding-top: 100px;
+    }
+    
+}
+/* ==========================================================================
+   CARRUSEL DE IMÁGENES INTEGRADO (CSS PURO)
+   ========================================================================== */
+
+/* Escondemos los inputs de control */
+.carousel-trigger {
+    display: none;
+}
+
+.product-gallery-wrapper {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.card-large .product-gallery-wrapper {
+    height: 500px;
+}
+
+/* Tira horizontal que contiene las 3 imágenes */
+.carousel-slides {
+    display: flex;
+    width: 300%; /* 3 imágenes = 300% del ancho del contenedor */
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.carousel-slides .product-img {
+    width: 33.333%; /* Cada imagen ocupa exactamente el ancho de la tarjeta */
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+/* ==========================================================================
+   DESPLAZAMIENTO (Mover la tira según el radio seleccionado)
+   ========================================================================== */
+#img1-p1:checked ~ .carousel-slides { transform: translateX(0%); }
+#img2-p1:checked ~ .carousel-slides { transform: translateX(-33.333%); }
+#img3-p1:checked ~ .carousel-slides { transform: translateX(-66.666%); }
+
+/* Controles de navegación de la galería (Puntitos) */
+.carousel-nav {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    background: rgba(10, 10, 10, 0.6);
+    padding: 8px 16px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s, width 0.3s, transform 0.3s;
+}
+
+.dot:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: scale(1.1);
+}
+
+/* Efecto expansivo y cambio de color para el puntito activo */
+#img1-p1:checked ~ .carousel-nav .dot:nth-child(1),
+#img2-p1:checked ~ .carousel-nav .dot:nth-child(2),
+#img3-p1:checked ~ .carousel-nav .dot:nth-child(3) {
+    background: #ff0055; /* Color de acento de tu marca */
+    width: 20px;
+    border-radius: 4px;
+}
+
+/* Mantenemos el sutil zoom en la imagen activa cuando se pasa el mouse por la tarjeta */
+.product-card:hover .product-img {
+    transform: scale(1.03);
+}
+
+/* Ajuste de altura para celulares */
+@media (max-width: 900px) {
+    .card-large .product-gallery-wrapper, 
+    .product-gallery-wrapper {
+        height: 400px;
     }
 }

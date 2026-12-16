@@ -6,13 +6,13 @@
     <title>POLOS CORE - Estilo Sin Esfuerzo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Urbanist:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One:wght@400;800&family=Urbanist:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="navbar">
-        <div class="logo">CORE.</div>
+        <div class="logo">42NA</div>
         <nav class="nav-links">
             <a href="#coleccion">Colección</a>
             <a href="#manifiesto">Esencia</a>
@@ -34,6 +34,8 @@
             <div class="marquee-content">
                 <span>CALIDAD ATEMPORAL • 100% ALGODÓN • CORTES HOOD • URBAN STYLE • </span>
                 <span>CALIDAD ATEMPORAL • 100% ALGODÓN • CORTES HOOD • URBAN STYLE • </span>
+                <span>CALIDAD ATEMPORAL • 100% ALGODÓN • CORTES HOOD • URBAN STYLE • </span>
+                <span>CALIDAD ATEMPORAL • 100% ALGODÓN • CORTES HOOD • URBAN STYLE • </span>
             </div>
         </div>
         <div class="manifesto-text">
@@ -50,19 +52,56 @@
 
         <div class="products-grid">
             <div class="product-card card-large">
-                <div class="product-img-wrapper">
-                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800');"></div>
-                    <div class="product-badge">Best Seller</div>
-                </div>
-                <div class="product-info">
-                    <h3>Polo Oversize Negro Core</h3>
-                    <p class="price">S/ 89.00</p>
-                </div>
+    <div class="product-gallery-wrapper">
+        <!-- Controles del carrusel (3 imágenes) -->
+        <input type="radio" name="carousel-p1" id="img1-p1" checked class="carousel-trigger">
+        <input type="radio" name="carousel-p1" id="img2-p1" class="carousel-trigger">
+        <input type="radio" name="carousel-p1" id="img3-p1" class="carousel-trigger">
+
+        <!-- Contenedor de las imágenes en tira horizontal -->
+        <div class="carousel-slides">
+            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800');"></div>
+            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=800');"></div>
+            <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=800');"></div>
+        </div>
+
+        <!-- Flechas laterales (cambian según la imagen activa) -->
+        <div class="carousel-arrows">
+            <!-- Estado 1 activo: anterior -> 3, siguiente -> 2 -->
+            <label for="img3-p1" class="arrow arrow-prev arrow-set-1" aria-label="Imagen anterior">&#10094;</label>
+            <label for="img2-p1" class="arrow arrow-next arrow-set-1" aria-label="Siguiente imagen">&#10095;</label>
+
+            <!-- Estado 2 activo: anterior -> 1, siguiente -> 3 -->
+            <label for="img1-p1" class="arrow arrow-prev arrow-set-2" aria-label="Imagen anterior">&#10094;</label>
+            <label for="img3-p1" class="arrow arrow-next arrow-set-2" aria-label="Siguiente imagen">&#10095;</label>
+
+            <!-- Estado 3 activo: anterior -> 2, siguiente -> 1 -->
+            <label for="img2-p1" class="arrow arrow-prev arrow-set-3" aria-label="Imagen anterior">&#10094;</label>
+            <label for="img1-p1" class="arrow arrow-next arrow-set-3" aria-label="Siguiente imagen">&#10095;</label>
+        </div>
+
+        <!-- Puntitos de navegación -->
+        <div class="carousel-nav">
+            <div class="nav-dots">
+                <label for="img1-p1" class="dot"></label>
+                <label for="img2-p1" class="dot"></label>
+                <label for="img3-p1" class="dot"></label>
+            </div>
+        </div>
+
+        <div class="product-badge">Premium Drop</div>
+    </div>
+
+    <div class="product-info">
+        <h3>Polo Oversize Negro Core</h3>
+        <p class="price">S/ 89.00</p>
+    </div>
+</div>
             </div>
 
             <div class="product-card">
                 <div class="product-img-wrapper">
-                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=800');"></div>
+                    <div class="product-img" style="background-image: url('imagenes/Drop01_Polo01.webp');"></div>
                 </div>
                 <div class="product-info">
                     <h3>Heavyweight Off-White</h3>
@@ -72,6 +111,15 @@
 
             <div class="product-card">
                 <div class="product-img-wrapper">
+                    <div class="product-img" style="background-image: url('C:\\Users\\User\\Desktop\\web-emprendimiento\\imagenes\\Drop01_Polo02.webp');"></div>
+                </div>
+                <div class="product-info">
+                    <h3>Acid Wash Vintage</h3>
+                    <p class="price">S/ 95.00</p>
+                </div>
+            </div>
+             <div class="product-card">
+                <div class="product-img-wrapper">
                     <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=800');"></div>
                 </div>
                 <div class="product-info">
@@ -79,6 +127,7 @@
                     <p class="price">S/ 95.00</p>
                 </div>
             </div>
+            
         </div>
     </section>
 
