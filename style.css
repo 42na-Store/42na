@@ -254,7 +254,7 @@ body {
 .products-section {
     padding: 120px 5%;
     max-width: 1400px;
-    margin: 0 auto;
+    margin:  auto;
 }
 
 .section-title {
@@ -280,11 +280,12 @@ body {
 /* Grid asimétrico inteligente */
 .products-grid {
     display: grid;
-    grid-template-columns: repeat(2, 2fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 40px;
 }
 
 .product-card {
+    min-width: 0;
     background: var(--bg-card);
     border-radius: 16px;
     overflow: hidden;
@@ -295,14 +296,25 @@ body {
 /* La primera tarjeta toma dos filas para romper la simetría visual */
 
 
-.product-img-wrapper {
+.product-img-wrapper,
+.product-gallery-wrapper {
     position: relative;
     width: 100%;
-    /* Altura dinámica según el tamaño de tarjeta */
-    height: 500px;
+    height: 520px;
     overflow: hidden;
+    z-index: 5;
 }
+/* En pantallas pequeñas pasa a 1 sola columna */
+@media (max-width: 900px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
 
+    .product-img-wrapper,
+    .product-gallery-wrapper {
+        height: 400px;
+    }
+}
 
 
 /* Efecto de Zoom y tintado responsivo */
@@ -508,13 +520,7 @@ footer {
         grid-template-columns: 1fr; 
     }
     
-    .card-large {
-        grid-row: auto;
-    }
     
-    .product-img-wrapper, .card-large .product-img-wrapper {
-        height: 400px; 
-    }
 
     /* Ajuste opcional para que el contenido del Hero no choque con la navbar más alta */
     .hero {
@@ -539,9 +545,6 @@ footer {
     z-index: 5;
 }
 
-.card-large .product-gallery-wrapper {
-    height: 500px;
-}
 
 /* Tira horizontal que contiene las 3 imágenes */
 .carousel-slides {
@@ -613,11 +616,12 @@ footer {
 
 /* Ajuste de altura para celulares */
 @media (max-width: 900px) {
-    .card-large .product-gallery-wrapper, 
     .product-gallery-wrapper {
         height: 400px;
     }
-    /* ==========================================================================
+}
+
+/* ==========================================================================
    FLECHAS LATERALES DEL CARRUSEL (CSS PURO)
    ========================================================================== */
 .arrow {
@@ -664,8 +668,8 @@ footer {
 
 /* Mostrar únicamente el par de flechas correspondiente a la imagen activa */
 #img1-p1:checked ~ .carousel-arrows .arrow-set-1,
-#img2-p1:checked ~ .carousel-arrows .arrow-set-2
- {
+#img2-p1:checked ~ .carousel-arrows .arrow-set-2,
+#img3-p1:checked ~ .carousel-arrows .arrow-set-3 {
     display: flex;
 }
 
@@ -683,5 +687,4 @@ footer {
     .arrow-next {
         right: 12px;
     }
-}
 }
