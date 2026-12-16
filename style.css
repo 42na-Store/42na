@@ -563,8 +563,7 @@ footer {
    DESPLAZAMIENTO (Mover la tira según el radio seleccionado)
    ========================================================================== */
 #img1-p1:checked ~ .carousel-slides { transform: translateX(0%); }
-#img2-p1:checked ~ .carousel-slides { transform: translateX(-33.333%); }
-#img3-p1:checked ~ .carousel-slides { transform: translateX(-66.666%); }
+#img2-p1:checked ~ .carousel-slides { transform: translateX(-33.333%) }
 
 /* Controles de navegación de la galería (Puntitos) */
 .carousel-nav {
@@ -601,8 +600,7 @@ footer {
 
 /* Efecto expansivo y cambio de color para el puntito activo */
 #img1-p1:checked ~ .carousel-nav .dot:nth-child(1),
-#img2-p1:checked ~ .carousel-nav .dot:nth-child(2),
-#img3-p1:checked ~ .carousel-nav .dot:nth-child(3) {
+#img2-p1:checked ~ .carousel-nav .dot:nth-child(2) {
     background: #ff0055; /* Color de acento de tu marca */
     width: 20px;
     border-radius: 4px;
@@ -619,4 +617,71 @@ footer {
     .product-gallery-wrapper {
         height: 400px;
     }
+    /* ==========================================================================
+   FLECHAS LATERALES DEL CARRUSEL (CSS PURO)
+   ========================================================================== */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 25;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(10, 10, 10, 0.65);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.3s ease, transform 0.3s var(--transition-smooth), border-color 0.3s ease;
+}
+
+.arrow-prev {
+    left: 16px;
+}
+
+.arrow-next {
+    right: 16px;
+}
+
+.arrow:hover {
+    background: #ff0055;
+    border-color: #ff0055;
+}
+
+.arrow-prev:hover {
+    transform: translateY(-50%) translateX(-2px);
+}
+
+.arrow-next:hover {
+    transform: translateY(-50%) translateX(2px);
+}
+
+/* Mostrar únicamente el par de flechas correspondiente a la imagen activa */
+#img1-p1:checked ~ .carousel-arrows .arrow-set-1,
+#img2-p1:checked ~ .carousel-arrows .arrow-set-2
+ {
+    display: flex;
+}
+
+@media (max-width: 900px) {
+    .arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 0.9rem;
+    }
+
+    .arrow-prev {
+        left: 12px;
+    }
+
+    .arrow-next {
+        right: 12px;
+    }
+}
 }
